@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sonu eBook — बच्चों की PDF किताबें</title>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="brand">Sonu eBook</div>
+        <div>Test Mode Store (₹99)</div>
+    </header>
+
+    <main class="container">
+        <section class="grid-2" id="booksGrid">
+            <div class="card">
+                <h3>3–6 साल (Kids PDF)</h3>
+                <div class="price">₹99</div>
+                <p>पेमेंट के तुरंत बाद ब्राउज़र में PDF डाउनलोड होगा।</p>
+                <button data-book="age_3_6" class="buy-btn">3–6 साल खरीदें (₹99)</button>
+            </div>
+            <div class="card">
+                <h3>7–10 साल (Kids PDF)</h3>
+                <div class="price">₹99</div>
+                <p>पेमेंट के तुरंत बाद ब्राउज़र में PDF डाउनलोड होगा।</p>
+                <button data-book="age_7_10" class="buy-btn">7–10 साल खरीदें (₹99)</button>
+            </div>
+        </section>
+
+        <section class="card" style="margin-top: 24px;">
+            <h2>खरीद फ़ॉर्म (Razorpay Test Mode)</h2>
+            <form id="checkoutForm">
+                <label for="bookSelect">कैटेगरी चुनें</label>
+                <select id="bookSelect">
+                    <option value="age_3_6">3–6 साल — ₹99</option>
+                    <option value="age_7_10">7–10 साल — ₹99</option>
+                </select>
+
+                <label for="customerName">नाम (Name)</label>
+                <input id="customerName" type="text" required placeholder="अपना नाम लिखें" />
+
+                <label for="customerEmail">ईमेल (Email — Order Lookup के लिए)</label>
+                <input id="customerEmail" type="email" required placeholder="name@example.com" />
+
+                <button type="submit">Pay ₹99 &amp; Download PDF</button>
+            </form>
+            <div id="checkoutStatus" class="status"></div>
+        </section>
+
+        <section class="card" style="margin-top: 24px;" id="order-lookup">
+            <h2>Order Lookup (दोबारा PDF डाउनलोड)</h2>
+            <p>बिना ईमेल/WhatsApp के भी आप अपने <strong>Email</strong> और <strong>Order ID</strong> से PDF डाउनलोड कर
+                सकते हैं।</p>
+            <form id="lookupForm">
+                <label for="lookupEmail">ईमेल</label>
+                <input id="lookupEmail" type="email" required placeholder="name@example.com" />
+
+                <label for="lookupOrderId">Order ID</label>
+                <input id="lookupOrderId" type="text" required placeholder="order_xxxxxxxxxxxxxx" />
+
+                <button type="submit" class="secondary">Find &amp; Download PDF</button>
+            </form>
+            <div id="lookupStatus" class="status"></div>
+        </section>
+
+        <section class="card" style="margin-top: 24px;" id="policies">
+            <h3>नियम व पॉलिसी (No Refund)</h3>
+            <p><strong>No Refund Policy:</strong> डिजिटल PDF तुरंत उपलब्ध होने के कारण पेमेंट के बाद किसी प्रकार का
+                रिफ़ंड नहीं होगा।</p>
+            <p><strong>Privacy &amp; Terms:</strong> आपका नाम, ईमेल और ऑर्डर रिकॉर्ड केवल डिलीवरी व Order Lookup के लिए
+                उपयोग होता है।</p>
+            <p><strong>Support:</strong> <a href="mailto:thecivilianstars@gmail.com">thecivilianstars@gmail.com</a></p>
+        </section>
+    </main>
+<footer>
+    <a href="./policies/terms.html">Terms</a>
+    <a href="./policies/privacy.html">Privacy</a>
+    <a href="./policies/refund.html">No Refund</a>
+    <a href="#order-lookup">Order Lookup</a>
+    <span>Support: thecivilianstars@gmail.com</span>
+</footer>
+    <!-- <footer>
+        <a href="#policies">Terms</a>
+        <a href="#policies">Privacy</a>
+        <a href="#policies">No Refund</a>
+        <a href="#order-lookup">Order Lookup</a>
+        <span>Support: thecivilianstars@gmail.com</span>
+    </footer> -->
+
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/app.js"></script>
+</body>
+
+</html>

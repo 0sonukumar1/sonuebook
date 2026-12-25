@@ -1,0 +1,19 @@
+{
+  "name": "sonu_ebook_backend",
+  "version": "1.0.0",
+  "description": "Sonu eBook ESM backend with Express, MongoDB, Razorpay Test Mode, and Admin PDF upload",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "mongoose": "^8.24.15",
+    "multer": "^1.4.5-lts.1",
+    "razorpay": "^2.9.9"
+  }
+}
