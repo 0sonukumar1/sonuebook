@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sonu eBook - 3D A4 Workbook (Packet A: Pages 1-10)</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 8mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+            background: #dbeafe;
+            color: #0f172a;
+        }
+
+        .page {
+            position: relative;
+            width: 194mm;
+            height: 281mm;
+            padding: 8mm 8mm 14mm 8mm;
+            margin: 6mm auto;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+            break-inside: avoid;
+            page-break-inside: avoid;
+            break-after: page;
+            page-break-after: always;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+        }
+
+        .page:last-child {
+            break-after: auto;
+            page-break-after: auto;
+        }
+
+        .hdr,
+        .hero-3d,
+        .trace-3d,
+        .task-3d,
+        .cover-3d,
+        .stroke-3d {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .hdr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 18px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--soft, #e0f2fe) 100%);
+            border: 2px solid var(--bd, #7dd3fc);
+            box-shadow: inset 0 2px 0 #ffffff, 0 5px 0 var(--shade, #38bdf8);
+        }
+
+        .hdr h2 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--ac, #0f172a);
+        }
+
+        .chip {
+            background: #0f172a;
+            color: #fef08a;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .cover-3d {
+            flex: 1;
+            border-radius: 24px;
+            padding: 28px;
+            background:
+                radial-gradient(circle at 20% 18%, #ffe4e6 0%, transparent 45%),
+                radial-gradient(circle at 82% 22%, #e0f2fe 0%, transparent 45%),
+                linear-gradient(160deg, #fef9c3 0%, #ffffff 52%, #dcfce7 100%);
+            border: 3px solid #93c5fd;
+            box-shadow: inset 0 3px 0 #ffffff, 0 9px 0 #60a5fa;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover-3d h1 {
+            font-size: 48px;
+            margin: 8px 0;
+            line-height: 1.06;
+        }
+
+        .cover-3d h1 span {
+            color: #e11d48;
+        }
+
+        .hero-3d {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 12px;
+        }
+
+        .card-3d {
+            background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+            border: 2px solid var(--bd);
+            border-radius: 20px;
+            padding: 14px 16px;
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.95), 0 6px 0 var(--shade);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .glyph-3d {
+            font-size: 86px;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--ac);
+            text-shadow: 0 2px 0 #ffffff, 0 5px 0 var(--shade);
+        }
+
+        .word-3d {
+            font-size: 24px;
+            font-weight: 900;
+            margin-top: 6px;
+        }
+
+        .art-3d {
+            background: #ffffff;
+            border: 2px solid var(--bd);
+            border-radius: 20px;
+            box-shadow: inset 0 2px 0 #ffffff, 0 6px 0 var(--shade);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            gap: 6px;
+            font-weight: 800;
+            color: var(--ac);
+        }
+
+        .trace-3d {
+            flex: 1;
+            background: #ffffff;
+            border: 2.5px dashed var(--bd);
+            border-radius: 20px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .t-row {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-bottom: 2px solid var(--bd);
+            font-size: 56px;
+            font-weight: 900;
+        }
+
+        .t-row:last-child {
+            border-bottom: none;
+        }
+
+        .ghost {
+            color: transparent;
+            -webkit-text-stroke: 2.2px var(--ac);
+            opacity: 0.52;
+        }
+
+        .task-3d {
+            background: var(--soft);
+            border: 2px solid var(--bd);
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stroke-3d {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 12px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+            border: 2px solid var(--bd);
+            border-radius: 20px;
+            padding: 12px 16px;
+            box-shadow: 0 6px 0 var(--shade);
+            align-items: center;
+        }
+
+        .footer-brand {
+            position: absolute;
+            right: 8mm;
+            bottom: 4.5mm;
+            font-size: 9px;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        @media print {
+
+            html,
+            body {
+                background: #ffffff;
+            }
+
+            .page {
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="page">
+        <div class="cover-3d">
+
+<span class="chip">SONU EBOOK • PACKET A (PAGES 1–60)</span>
+        </div>
+    </section>
+ 
+    <!-- Page 1: Cover -->
+    <section class="page">
+        <div class="cover-3d">
+            <span class="chip">SONU EBOOK • PACKET A (PAGES 1–10)</span>
+            <div>
+                <svg width="136" height="136" viewBox="0 0 120 120">
+                    <defs>
+                        <radialGradient id="sG" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#fef9c3" />
+                            <stop offset="55%" stop-color="#facc15" />
+                            <stop offset="100%" stop-color="#ea580c" />
+                        </radialGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="36" fill="url(#sG)" stroke="#0f172a" stroke-width="3" />
+                    <circle cx="48" cy="54" r="4.5" fill="#0f172a" />
+                    <circle cx="72" cy="54" r="4.5" fill="#0f172a" />
+                    <path d="M46 69 Q60 81 74 69" fill="none" stroke="#0f172a" stroke-width="4"
+                        stroke-linecap="round" />
+                </svg>
+                <h1>3D Kids <span>Workbook</span></h1>
+                <p style="font-size:19px;color:#334155;max-width:460px;margin:0 auto;">
+                    Big 3D letters, tracing slots, glossy SVG art, and zero bottom gaps.
+                </p>
+            </div>
+            <div class="task-3d" style="--soft:#ffffff;--bd:#93c5fd;width:100%;max-width:460px;">
+                <strong>Name:</strong> ____________________ <strong>Age:</strong> ___
+            </div>
+        </div>
+        <div class="footer-brand">Sonu eBook</div>
+    </section>
+
+    <!-- Page 2: Lines -->
+    <section class="page">
+        <div class="hdr" style="--soft:#e0f2fe;--bd:#7dd3fc;--shade:#38bdf8;--ac:#0284c7;">
+            <h2>Pre-Writing Lines</h2><span class="chip">PAGE 2</span>
+        </div>
+        <div class="stroke-3d" style="--bg:#e0f2fe;--bd:#7dd3fc;--shade:#38bdf8;">
+            <div class="art-3d" style="--bd:#7dd3fc;--shade:#38bdf8;--ac:#0284c7;"><svg width="78" height="78"
+                    viewBox="0 0 100 100">
+                    <line x1="50" y1="12" x2="50" y2="88" stroke="#0284c7" stroke-width="10" stroke-dasharray="10 8"
+                        stroke-linecap="round" />
+                </svg>Standing</div>
+            <div class="trace-3d" style="--bd:#7dd3fc;--ac:#0284c7;">
+                <div class="t-row"><span class="ghost">|</span><span class="ghost">|</span><span
+                        class="ghost">|</span><span class="ghost">|</span></div>
+            </div>
+        </div>
+        <div class="stroke-3d" style="--bg:#d1fae5;--bd:#6ee7b7;--shade:#34d399;">
+            <div class="art-3d" style="--bd:#6ee7b7;--shade:#34d399;--ac:#059669;"><svg width="78" height="78"
+                    viewBox="0 0 100 100">
+                    <line x1="12" y1="50" x2="88" y2="50" stroke="#059669" stroke-width="10" stroke-dasharray="10 8"
+                        stroke-linecap="round" />
+                </svg>Sleeping</div>
+            <div class="trace-3d" style="--bd:#6ee7b7;--ac:#059669;">
+                <div class="t-row"><span class="ghost">—</span><span class="ghost">—</span><span class="ghost">—</span>
+                </div>
+            </div>
+        </div>
+        <div class="stroke-3d" style="--bg:#ffe4e6;--bd:#fda4af;--shade:#fb7185;">
+            <div class="art-3d" style="--bd:#fda4af;--shade:#fb7185;--ac:#e11d48;"><svg width="78" height="78"
+                    viewBox="0 0 100 100">
+                    <line x1="18" y1="84" x2="82" y2="16" stroke="#e11d48" stroke-width="10" stroke-dasharray="10 8"
+                        stroke-linecap="round" />
+                </svg>Slanting</div>
+            <div class="trace-3d" style="--bd:#fda4af;--ac:#e11d48;">
+                <div class="t-row"><span class="ghost">/</span><span class="ghost">\</span><span
+                        class="ghost">/</span><span class="ghost">\</span></div>
+            </div>
+        </div>
+        <div class="footer-brand">Sonu eBook</div>
+    </section>
+
+    <!-- Page 3: A -->
+   
+           </body>
+           </html>
